@@ -1,14 +1,14 @@
-# BloxdBlocks
+# BloxdBlox
 
 A browser-based visual editor for building Bloxd.io world code. Arrange event, action, control, and value blocks in the workspace; the editor generates JavaScript world code as you work.
 
 ## Open the app
 
-Open [`index.html`](./index.html) for the landing page, [`download.html`](./download.html) for desktop downloads, and [`docs/docs.html`](./docs/docs.html) for the editor guide. The browser editor can be opened directly from [`bloxdcodetool.html`](./bloxdcodetool.html); it uses CodeMirror from a CDN, so an internet connection is needed to load that dependency.
+Open [`the home page`](./index.html) for the landing page, [`download.html`](./download.html) for desktop downloads, and [`the docs`](./docs/docs.html) for the editor guide. The browser editor can be opened directly from [`the editor`](./bloxdcodetool.html); it uses CodeMirror from a CDN, so an internet connection is needed to load that dependency.
 
 ## Build the Windows installer
 
-The desktop app uses Electron. Install Node.js and run `npm install`. Build Windows with `npm run dist:win`, macOS on a Mac with `npm run dist:mac`, and Debian/Ubuntu with `npm run dist:linux`. The Windows installer and Linux `.deb` can be built from Windows; the `.dmg` must be built on macOS. Packages are written under `assets/downloads`; the Windows and Linux web installers download their full app packages from the matching GitHub Release, so installation requires an internet connection and a published release. The Linux download is kept below 25 MB; its full Debian package is a separate release asset. Each installer registers `.bb` files as **BloxdBlocks Block File**, opening them directly in the editor. To reduce publisher warnings, configure Windows signing with `CSC_LINK` and `CSC_KEY_PASSWORD`; macOS builds require Apple signing and notarization for trusted distribution. Never commit signing keys or passwords.
+The desktop app uses Electron. Install Node.js and run `npm install`. Build *Windows* with `npm run dist:win`, macOS on a Mac with `npm run dist:mac`, and *Debian/Ubuntu* with `npm run dist:linux`. The Windows installer and Linux `.deb` can be built from Windows; the `.dmg` must be built on macOS. Packages are written under `assets/downloads`; the Windows and Linux web installers download their full app packages from the matching GitHub Release, so installation requires an internet connection and a published release. The Linux download is kept below 25 MB; its full Debian package is a separate release asset. Each installer registers `.bb` files as **BloxdBlocks Block File**, opening them directly in the editor. To reduce publisher warnings, configure Windows signing with `CSC_LINK` and `CSC_KEY_PASSWORD`; macOS builds require Apple signing and notarization for trusted distribution. Never commit signing keys or passwords.
 
 Push a version tag such as `v2.0.0` to run the cross-platform workflow. It builds and attaches the `.exe`, `.dmg`, `.deb`, and Windows `.nsis.7z` app archive to one GitHub Release. Build outputs are ignored by Git; after each package is staged, temporary unpacked build folders are removed so `release-artifacts` retains only release files. The Windows web installer downloads its archive from `https://github.com/CHRISTYNEGE4-CREATOR/BLOXDBLOCKS/releases/latest/download/BloxdBlocks-v3-Setup-x64.nsis.7z`.
 
